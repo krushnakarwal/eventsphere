@@ -51,4 +51,13 @@ public class AdminController {
                         b.getUser().getEmail(), BookingResponse.from(b)))
                 .toList();
     }
+    public record AdminEvent(boolean active, EventResponse event) {
+    }
+
+    @GetMapping("/events")
+    public List<AdminEvent> allEvents() {
+        return events.findAll().stream()
+                .map(e -> new AdminEvent(e.isActive(), EventResponse.from(e)))
+                .toList();
+    }
 }

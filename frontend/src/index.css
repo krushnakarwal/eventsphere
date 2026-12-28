@@ -13,3 +13,8 @@ button { padding: 10px 16px; border: 0; border-radius: 8px; background: #4f46e5;
 .error { color: #c62828; margin: 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
 select { padding: 10px; border: 1px solid #ccd; border-radius: 8px; font-size: 16px; }
+label { display: flex; flex-direction: column; gap: 4px; }
+textarea { padding: 10px; border: 1px solid #ccd; border-radius: 8px; font: inherit; }
+.table-wrap { overflow-x: auto; background: white; border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
