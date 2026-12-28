@@ -5,11 +5,22 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import MyBookings from './pages/MyBookings'
 import Profile from './pages/Profile'
+import AdminDashboard from './pages/AdminDashboard'
+
+function getRole() {
+    try {
+        const payload = localStorage.getItem('token').split('.')[1]
+        return JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))).role
+    } catch {
+        return null
+    }
+}
 
 function Navbar() {
     const navigate = useNavigate()
     useLocation() // re-render the navbar when the page changes
     const loggedIn = localStorage.getItem('token')
+    const role = getRole()
 
     function logout() {
         localStorage.removeItem('token')
@@ -20,7 +31,8 @@ function Navbar() {
         <nav className="nav">
             <strong>EventSphere</strong>
             <Link to="/">Events</Link>
-            {loggedIn && <Link to="/my-bookings">My Bookings</Link>}
+            {role === 'ROLE_USER' && <Link to="/my-bookings">My Bookings</Link>}
+            {role === 'ROLE_ADMIN' && <Link to="/admin">Dashboard</Link>}
             {loggedIn && <Link to="/profile">Profile</Link>}
             {!loggedIn && <Link to="/register">Register</Link>}
             {loggedIn
@@ -42,6 +54,7 @@ export default function App() {
                     <Route path="/register" element={<Register />} />
                     <Route path="/my-bookings" element={<MyBookings />} />
                     <Route path="/profile" element={<Profile />} />
+                    <Route path="/admin" element={<AdminDashboard />} />
                 </Routes>
             </main>
         </BrowserRouter>
