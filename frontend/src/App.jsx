@@ -7,6 +7,8 @@ import MyBookings from './pages/MyBookings'
 import Profile from './pages/Profile'
 import AdminDashboard from './pages/AdminDashboard'
 import ManageEvents from './pages/ManageEvents'
+import AdminUsers from './pages/AdminUsers'
+import AdminBookings from './pages/AdminBookings'
 
 function getRole() {
     try {
@@ -35,6 +37,8 @@ function Navbar() {
             {role === 'ROLE_USER' && <Link to="/my-bookings">My Bookings</Link>}
             {role === 'ROLE_ADMIN' && <Link to="/admin">Dashboard</Link>}
             {role === 'ROLE_ADMIN' && <Link to="/admin/events">Manage Events</Link>}
+            {role === 'ROLE_ADMIN' && <Link to="/admin/users">Users</Link>}
+            {role === 'ROLE_ADMIN' && <Link to="/admin/bookings">Bookings</Link>}
             {loggedIn && <Link to="/profile">Profile</Link>}
             {!loggedIn && <Link to="/register">Register</Link>}
             {loggedIn
@@ -58,6 +62,8 @@ export default function App() {
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/admin" element={<AdminDashboard />} />
                     <Route path="/admin/events" element={<ManageEvents />} />
+                    <Route path="/admin/users" element={<AdminUsers />} />
+                    <Route path="/admin/bookings" element={<AdminBookings />} />
                 </Routes>
             </main>
         </BrowserRouter>
