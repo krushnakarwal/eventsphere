@@ -4,10 +4,11 @@ import EventDetails from './pages/EventDetails'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import MyBookings from './pages/MyBookings'
+import Profile from './pages/Profile'
 
 function Navbar() {
     const navigate = useNavigate()
-    useLocation() // page badalla ki navbar parat render hoto
+    useLocation() // re-render the navbar when the page changes
     const loggedIn = localStorage.getItem('token')
 
     function logout() {
@@ -20,6 +21,7 @@ function Navbar() {
             <strong>EventSphere</strong>
             <Link to="/">Events</Link>
             {loggedIn && <Link to="/my-bookings">My Bookings</Link>}
+            {loggedIn && <Link to="/profile">Profile</Link>}
             {!loggedIn && <Link to="/register">Register</Link>}
             {loggedIn
                 ? <button onClick={logout}>Logout</button>
@@ -39,6 +41,7 @@ export default function App() {
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
                     <Route path="/my-bookings" element={<MyBookings />} />
+                    <Route path="/profile" element={<Profile />} />
                 </Routes>
             </main>
         </BrowserRouter>
