@@ -18,3 +18,8 @@ textarea { padding: 10px; border: 1px solid #ccd; border-radius: 8px; font: inhe
 .table-wrap { overflow-x: auto; background: white; border-radius: 12px; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+.nav { flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 600px) {
+    .nav { gap: 12px; padding: 12px; }
+    .container { padding: 12px; }
+}
