@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
 import api from '../api'
 
@@ -22,6 +23,7 @@ export default function Events() {
                         <p>{e.category} | {e.eventDate}</p>
                         <p>{e.venue}</p>
                         <p>₹{e.ticketPrice} | Seats: {e.availableTickets}</p>
+                        <Link to={`/events/${e.id}`}>View Details</Link>
                     </div>
                 ))}
             </div>
