@@ -12,18 +12,18 @@ export default function MyBookings() {
             .then(res => setBookings(res.data))
             .catch(err => {
                 if (err.response?.status === 401) navigate('/login')
-                else setError('Bookings load zalya nahit.')
+                else setError('Could not load your bookings.')
             })
     }, [navigate])
 
     async function cancel(id) {
-        if (!window.confirm('Booking cancel karaychi?')) return
+        if (!window.confirm('Cancel this booking?')) return
         setError('')
         try {
             const res = await api.put(`/bookings/${id}/cancel`)
             setBookings(list => list.map(b => (b.id === id ? res.data : b)))
         } catch (err) {
-            setError(err.response?.data?.message || 'Cancel zala nahi')
+            setError(err.response?.data?.message || 'Cancellation failed')
         }
     }
 

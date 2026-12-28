@@ -16,7 +16,7 @@ export default function Login() {
             localStorage.setItem('token', res.data.token)
             navigate('/')
         } catch (err) {
-            setError(err.response?.data?.message || 'Login zala nahi')
+            setError(err.response?.data?.message || 'Login failed')
         }
     }
 

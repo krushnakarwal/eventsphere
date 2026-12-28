@@ -14,7 +14,7 @@ export default function EventDetails() {
     useEffect(() => {
         api.get(`/events/${id}`)
             .then(res => setEvent(res.data))
-            .catch(() => setError('Event load zala nahi.'))
+            .catch(() => setError('Could not load the event.'))
     }, [id])
 
     async function book(e) {
@@ -31,12 +31,12 @@ export default function EventDetails() {
                 eventId: Number(id),
                 quantity: Number(quantity),
             })
-            setMessage(`Booking zali! Code: ${res.data.bookingCode}, Total: ₹${res.data.totalAmount}`)
+            setMessage(`Booking confirmed! Code: ${res.data.bookingCode}, Total: ₹${res.data.totalAmount}`)
             setEvent(prev => ({ ...prev, availableTickets: prev.availableTickets - res.data.quantity }))
         } catch (err) {
             if (err.response?.status === 401) navigate('/login')
-            else if (err.response?.status === 403) setError('Booking fakta USER account ne hote.')
-            else setError(err.response?.data?.message || 'Booking zali nahi')
+            else if (err.response?.status === 403) setError('Only user accounts can book tickets.')
+            else setError(err.response?.data?.message || 'Booking failed')
         } finally {
             setLoading(false)
         }
