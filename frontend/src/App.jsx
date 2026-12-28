@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from 'react-router'
 import Events from './pages/Events'
 import Login from './pages/Login'
+import Register from './pages/Register'
 
 function Navbar() {
   const navigate = useNavigate()
@@ -16,6 +17,7 @@ function Navbar() {
       <nav className="nav">
         <strong>EventSphere</strong>
         <Link to="/">Events</Link>
+        {!loggedIn && <Link to="/register">Register</Link>}
         {loggedIn
             ? <button onClick={logout}>Logout</button>
             : <Link to="/login">Login</Link>}
@@ -31,6 +33,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Events />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
           </Routes>
         </main>
       </BrowserRouter>
