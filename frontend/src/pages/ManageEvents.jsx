@@ -81,6 +81,17 @@ export default function ManageEvents() {
         }
     }
 
+    async function activate(id) {
+        setError('')
+        setMessage('')
+        try {
+            await api.put(`/admin/events/${id}/activate`)
+            load()
+        } catch {
+            setError('Could not activate the event.')
+        }
+    }
+
     async function deactivate(id) {
         if (!window.confirm('Deactivate this event?')) return
         setError('')
@@ -127,7 +138,9 @@ export default function ManageEvents() {
                         <p>{event.eventDate} | {event.venue}</p>
                         <p>{active ? 'Active' : 'Inactive'} | Seats: {event.availableTickets}</p>
                         <button onClick={() => edit(event)}>Edit</button>{' '}
-                        {active && <button onClick={() => deactivate(event.id)}>Deactivate</button>}
+                        {active
+                            ? <button onClick={() => deactivate(event.id)}>Deactivate</button>
+                            : <button onClick={() => activate(event.id)}>Activate</button>}
                     </div>
                 ))}
             </div>

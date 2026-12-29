@@ -5,7 +5,15 @@ import api from '../api'
 export default function AdminDashboard() {
     const [data, setData] = useState(null)
     const [error, setError] = useState('')
+    const [amount, setAmount] = useState(0)
     const navigate = useNavigate()
+    useEffect(() => {
+        api.get('/admin/bookings')
+            .then(res => setAmount(res.data
+                .filter(r => r.booking.status === 'CONFIRMED')
+                .reduce((sum, r) => sum + Number(r.booking.totalAmount), 0)))
+            .catch(() => setAmount(null))
+    }, [])
 
     useEffect(() => {
         api.get('/admin/dashboard')
@@ -25,6 +33,7 @@ export default function AdminDashboard() {
         ['Total Bookings', data.totalBookings],
         ['Confirmed', data.confirmedBookings],
         ['Cancelled', data.cancelledBookings],
+        ['Total Amount', amount === null ? '-' : `₹${amount}`],
     ]
 
     return (
