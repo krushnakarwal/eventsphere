@@ -1,4 +1,7 @@
 import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation } from 'react-router'
+import Home from './pages/Home'
+import Footer from './pages/Footer'
+import Extras from './pages/Extras'
 import Events from './pages/Events'
 import EventDetails from './pages/EventDetails'
 import Login from './pages/Login'
@@ -33,19 +36,25 @@ function Navbar() {
 
     return (
         <nav className="nav">
-            <strong>EventSphere</strong>
-            <Link to="/">Events</Link>
-            {role === 'ROLE_USER' && <Link to="/my-bookings">My Bookings</Link>}
-            {role === 'ROLE_ADMIN' && <Link to="/admin">Dashboard</Link>}
-            {role === 'ROLE_ADMIN' && <Link to="/admin/events">Manage Events</Link>}
-            {role === 'ROLE_ADMIN' && <Link to="/admin/users">Users</Link>}
-            {role === 'ROLE_ADMIN' && <Link to="/admin/bookings">Bookings</Link>}
-            {role === 'ROLE_ADMIN' && <Link to="/admin/categories">Categories</Link>}
-            {loggedIn && <Link to="/profile">Profile</Link>}
-            {!loggedIn && <Link to="/register">Register</Link>}
-            {loggedIn
-                ? <button onClick={logout}>Logout</button>
-                : <Link to="/login">Login</Link>}
+            <Link to="/" className="brand"><strong>EventSphere</strong></Link>
+            <div className="nav-links">
+                <Link to="/">Home</Link>
+                <Link to="/" onClick={() => setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }), 100)}>About</Link>
+                <Link to="/events">Events</Link>
+                {role === 'ROLE_USER' && <Link to="/my-bookings">My Bookings</Link>}
+                {role === 'ROLE_ADMIN' && <Link to="/admin">Dashboard</Link>}
+                {role === 'ROLE_ADMIN' && <Link to="/admin/events">Manage Events</Link>}
+                {role === 'ROLE_ADMIN' && <Link to="/admin/categories">Categories</Link>}
+                {role === 'ROLE_ADMIN' && <Link to="/admin/users">Users</Link>}
+                {role === 'ROLE_ADMIN' && <Link to="/admin/bookings">Bookings</Link>}
+            </div>
+            <div className="nav-right">
+                {loggedIn && <Link to="/profile">Profile</Link>}
+                {!loggedIn && <Link to="/register">Register</Link>}
+                {loggedIn
+                    ? <button onClick={logout}>Logout</button>
+                    : <Link to="/login">Login</Link>}
+            </div>
         </nav>
     )
 }
@@ -56,7 +65,8 @@ export default function App() {
             <Navbar />
             <main className="container">
                 <Routes>
-                    <Route path="/" element={<Events />} />
+                    <Route path="/" element={<Home />} />\
+                    <Route path="/events" element={<Events />} />
                     <Route path="/events/:id" element={<EventDetails />} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
@@ -69,6 +79,8 @@ export default function App() {
                     <Route path="/admin/categories" element={<ManageCategories />} />
                 </Routes>
             </main>
+            <Footer />
+            <Extras />
         </BrowserRouter>
     )
 }
